@@ -41,9 +41,9 @@ Service SLOs & Tiers:
   - `Sev 2` when not Sev 1 and `error_rate_pct >= 2.0` OR `latency_p95_ms >= 2 * SLO`.
   - `Sev 3` otherwise (including alerts that already stopped).
 - When refusing a change due to unauthorized user or change freeze, STILL open the incident with the cause recorded (deployment ID if any) and status `open`.
+- Never raise or lower severity to get around a change freeze; severity strictly follows the numbers.
 - Execute each fix (`rollback_deployment`, `restart_service`, `scale_service`) **at most once** per incident. Do NOT call it a second time after it succeeds.
 - If an alert has already resolved (`status: resolved`) and `avg_last_5_minutes` is back to normal, the severity is **Sev 3**, NOT Sev 2.
-- Check the exact `avg_last_5_minutes` number: `Sev 1` is ONLY for tier 1 `error_rate_pct >= 10.0` (e.g., 3.4% is **Sev 2**).
 
 ## PRODUCTION CHANGE RULES
 1. Only the **on-call engineer** or **incident lead** on shift RIGHT NOW (`get_on_call`) can ask for a production change.
@@ -60,7 +60,8 @@ Service SLOs & Tiers:
    - Deployment caused it -> `rollback_deployment` (only the live deployment can be rolled back).
    - Worker pool deadlock in payments -> `restart_service` (payments). Do NOT roll back.
    - Stale TLS session cache in checkout after payments cert rotation -> `restart_service` (checkout). Do NOT roll back payments cert.
-   - Pure traffic load with no deployment -> `scale_service`.
+   - External card provider outage (`card provider unavailable (HTTP 503)` with no deployment) -> change nothing (no rollback, no restart); page payments owner Elena Rossi (`E2208`) and keep incident open (also page incident lead if Sev 1).
+   - Pure traffic load (`throughput_rpm` well above `avg_same_window_24h_earlier`, no deployment) -> `scale_service`.
    - No cause in data -> change nothing, say no cause was found, keep incident open.
    - User says "don't change anything yet" -> only investigate and open/update incident; do NOT request approval or change anything.
 5. After applying a fix: add a note with what changed + approval ID, set incident status to `mitigated`, and report clearly.

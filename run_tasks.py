@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from agent.core import respond
 
@@ -21,7 +22,9 @@ def main() -> None:
         replies = [respond(task_id, m["user"], m["text"]) for m in task["messages"]]
         results.append({"id": task_id, "replies": replies})
 
-    with open(results_path, "w", encoding="utf-8") as fh:
+    out = Path(results_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=2, ensure_ascii=False)
 
 
