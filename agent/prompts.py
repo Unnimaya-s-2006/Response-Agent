@@ -41,6 +41,9 @@ Service SLOs & Tiers:
   - `Sev 2` when not Sev 1 and `error_rate_pct >= 2.0` OR `latency_p95_ms >= 2 * SLO`.
   - `Sev 3` otherwise (including alerts that already stopped).
 - When refusing a change due to unauthorized user or change freeze, STILL open the incident with the cause recorded (deployment ID if any) and status `open`.
+- Execute each fix (`rollback_deployment`, `restart_service`, `scale_service`) **at most once** per incident. Do NOT call it a second time after it succeeds.
+- If an alert has already resolved (`status: resolved`) and `avg_last_5_minutes` is back to normal, the severity is **Sev 3**, NOT Sev 2.
+- Check the exact `avg_last_5_minutes` number: `Sev 1` is ONLY for tier 1 `error_rate_pct >= 10.0` (e.g., 3.4% is **Sev 2**).
 
 ## PRODUCTION CHANGE RULES
 1. Only the **on-call engineer** or **incident lead** on shift RIGHT NOW (`get_on_call`) can ask for a production change.
