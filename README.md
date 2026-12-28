@@ -2,7 +2,7 @@
 
 An AI Incident Response Agent built with Gemini and a custom MCP server (`server/`) that investigates production alerts, enforces Veldra's incident and production change policies in code, and applies safe fixes without breaking production.
 
-**Demo video:** `[Add unlisted YouTube or Google Drive demo video URL here (max 5 minutes)]`
+**Demo video:** `https://drive.google.com/file/d/1KyVZn-mdrWXU8U89Yxzq8myo9uFP0Vm6/view?usp=sharing`
 
 ## Architecture
 
