@@ -41,7 +41,7 @@ engineer -> agent/core.py (MCP client) <-- stdio --> server/mcp_server.py (+ ser
 │   ├── test_set.json           # 10 custom evaluation tasks (T01–T10)
 │   ├── evaluate.py             # Wrapper running data/score.py on eval/test_set.json
 │   ├── experiments.md          # Before-and-after experiment log
-│   ├── sample_trace_S07_fix.jsonl
+│   ├── sample_trace_S01_fix.jsonl
 │   └── sample_trace_S03_refusal.jsonl
 ├── chat.py                     # Interactive CLI
 ├── run_tasks.py                # Scorer batch runner
@@ -130,4 +130,6 @@ See [eval/experiments.md](eval/experiments.md) for the full before-and-after exp
 | After checklist & severity math (S02, S03, S04) | 30.0 | 10.0 | 10.0 | 50.0 |
 | Full 10-task sample baseline | — | 10.0 | — | 43.9 |
 
-*Note: Sample traces in `eval/` (`sample_trace_S07_fix.jsonl` and `sample_trace_S03_refusal.jsonl`) are reconstructed from real `data/work/runs/` audit logs and replies prior to adding live trace timing. Every new conversation now writes full timed traces directly to `traces/<session_id>.jsonl`.*
+| `S01` + `S03` live re-run (`gemini-3.1-flash-lite`, post-hardening) | 30.0 | 10.0 | 10.0 | 50.0 |
+
+*Live timed sample traces (`sample_trace_S01_fix.jsonl` and `sample_trace_S03_refusal.jsonl`) are saved in `eval/`. Every new conversation automatically writes traces to `traces/<session_id>.jsonl`.*

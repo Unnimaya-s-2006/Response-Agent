@@ -236,7 +236,7 @@ async def _run_turn_async(session_id: str, user_id: str, text: str) -> str:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set. Add it to .env or your environment.")
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
     client = genai.Client(api_key=api_key)
 
     _write_trace(session_id, {"event": "user_message", "user": user_id, "text": text})
